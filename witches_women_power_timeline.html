@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A historical timeline exploring witchcraft, witch-hunts, gender, power, and feminism across time and place.">
+  <title>Witches, Women & Power — A Historical Timeline</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #29251f; --muted: #6c6256; --paper: #f2ecdf; --paper2: #e7ddca;
+      --red: #783d32; --gold: #9a7948; --line: #c9bda8; --dark: #25231f;
+    }
+    html { scroll-behavior: smooth; scroll-padding-top: 7rem; }
+    body { background: var(--paper); color: var(--ink); font-family: Georgia, "Times New Roman", serif; }
+    h1,h2,h3,h4,.navbar,.eyebrow,.date,.place,.source-label { font-family: Georgia, "Times New Roman", serif; }
+    p { line-height: 1.75; }
+    .navbar { background: rgba(37,35,31,.97); border-bottom: 1px solid #806d50; }
+    .navbar-brand { color: #f2ecdf; letter-spacing: .08em; font-variant: small-caps; }
+    .navbar-brand:hover { color: #fff; }
+    .navbar-nav .nav-link { color: #e4d8c4; font-size: .9rem; white-space: nowrap; }
+    .navbar-nav .nav-link:hover,.navbar-nav .nav-link:focus { color: #d9b77b; }
+    .navbar-toggler { border-color: #9c8c72; }
+    .navbar-toggler-icon { filter: invert(1); }
+    .hero {
+      min-height: 78vh; display: grid; align-items: center; position: relative; overflow: hidden;
+      color: #f4eddf; background: linear-gradient(90deg,rgba(25,23,20,.94),rgba(25,23,20,.72)),
+      url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=2000&q=85') center/cover;
+      border-bottom: 7px double var(--gold);
+    }
+    .hero:after { content:""; position:absolute; inset:18px; border:1px solid rgba(214,190,148,.35); pointer-events:none; }
+    .hero-inner { position:relative; z-index:1; padding:7rem 0; }
+    .eyebrow { color:#d5b77f; text-transform:uppercase; letter-spacing:.22em; font-size:.78rem; }
+    .hero h1 { font-size:clamp(3rem,8vw,6.7rem); line-height:.98; max-width:950px; margin:1.2rem 0; }
+    .hero .lead { max-width:760px; color:#e4dacb; font-size:1.2rem; }
+    .ornament { color:var(--gold); letter-spacing:.4em; }
+    .intro { padding:5rem 0; background:var(--paper2); border-bottom:1px solid var(--line); }
+    .intro h2,.section-heading { font-size:clamp(2rem,4vw,3.2rem); }
+    .intro-copy { max-width:850px; font-size:1.12rem; }
+    .note { border-left:3px solid var(--red); padding:.5rem 0 .5rem 1.2rem; color:var(--muted); font-size:.96rem; }
+    .timeline-wrap { padding:5rem 0 3rem; }
+    .section-kicker { color:var(--red); text-transform:uppercase; letter-spacing:.18em; font-size:.75rem; }
+    .timeline { position:relative; max-width:1000px; margin:3rem auto 0; }
+    .timeline:before { content:""; position:absolute; left:155px; top:0; bottom:0; width:1px; background:var(--line); }
+    .era { display:grid; grid-template-columns:130px 1fr; gap:52px; position:relative; padding:0 0 4.5rem; scroll-margin-top:7rem; }
+    .era:before { content:""; position:absolute; left:149px; top:8px; width:13px; height:13px; border-radius:50%; background:var(--red); border:3px solid var(--paper); box-shadow:0 0 0 1px var(--red); }
+    .date { text-align:right; color:var(--red); font-size:1.08rem; padding-top:2px; }
+    .era-card { background:rgba(255,255,255,.34); border:1px solid var(--line); padding:2rem clamp(1.2rem,4vw,2.6rem); box-shadow:0 8px 24px rgba(54,43,30,.04); }
+    .place { color:var(--gold); text-transform:uppercase; letter-spacing:.14em; font-size:.72rem; }
+    .era-card h3 { font-size:clamp(1.5rem,3vw,2.1rem); margin:.55rem 0 1rem; }
+    .era-card p { margin-bottom:.9rem; }
+    .context { background:#e9e0d1; border-top:1px solid var(--line); padding:1rem 1.2rem; margin-top:1.3rem; font-size:.93rem; }
+    .context strong { color:var(--red); }
+    .caution { border:1px solid #b9a88e; padding:1.3rem 1.5rem; background:#eee5d6; }
+    .sources { background:var(--dark); color:#e8dfd1; padding:4rem 0; }
+    .sources a { color:#d8b77d; overflow-wrap:anywhere; }
+    .sources li { margin-bottom:.65rem; }
+    footer { background:#191815; color:#bcb09e; padding:1.4rem 0; font-size:.85rem; }
+    @media(max-width:767.98px) {
+      .hero { min-height:70vh; }
+      .hero-inner { padding:6rem 0; }
+      .timeline:before { left:8px; }
+      .era { grid-template-columns:1fr; gap:.8rem; padding-left:2rem; padding-bottom:2.5rem; }
+      .era:before { left:2px; top:5px; }
+      .date { text-align:left; font-size:.95rem; }
+      .era-card { padding:1.4rem 1.2rem; }
+      .intro { padding:3.5rem 0; }
+      .timeline-wrap { padding:3.5rem 0 1rem; }
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top" id="top">
+  <div class="container-fluid px-lg-4">
+    <a class="navbar-brand" href="#top">Witches &amp; Power</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#eraNav" aria-controls="eraNav" aria-expanded="false" aria-label="Toggle timeline navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="eraNav">
+      <ul class="navbar-nav ms-auto gap-lg-2">
+        <li class="nav-item"><a class="nav-link" href="#abstract">Abstract</a></li>
+        <li class="nav-item"><a class="nav-link" href="#beginning">Witch Hunts</a></li>
+        <li class="nav-item"><a class="nav-link" href="#dehuminization">Dehuminization of Women</a></li>
+        <li class="nav-item"><a class="nav-link" href="#fade">Witch Trials Fade</a></li>
+        <li class="nav-item"><a class="nav-link" href="#reclaiming">Reclaimning Witch</a></li>
+        <li class="nav-item"><a class="nav-link" href="#today">Today</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-inner">
+    <div class="eyebrow">History · Gender · Belief · Power</div>
+    <h1>Witches,<br><em>Women &amp; Power</em></h1>
+    <p class="lead">A history of the people called witches, the fears and institutions that shaped that label, and the ways women and later feminist movements have challenged its meaning.</p>
+    <div class="ornament mt-4">— ✦ —</div>
+  </div>
+</header>
+
+<section class="intro" id="abstract">
+  <div class="container">
+    <div class="section-kicker mb-3">An introduction</div>
+    <h2 class="mb-4">History of Witches and Roots of Sexism</h2>
+    <div class="intro-copy">
+      <p>When someone thinks of a witch they picture an old lonely woman who has become evil and wants power. They think of cauldrons, spells, witches brooms, dark magic, and other supernatural phenomenons. The bad witch from The Wizard of Oz or the evil queen from Snow White most likely comes to mind. The media has certainly changed our thoughts and perceptions of what witches are. In fact, it couldn’t be further away from the roots and history of what the term “witch” is and how it was used. What we know of witches today is completely different than what its intended use was when the term was created. Sorcerers or people who practice witchcraft have been portrayed as evil and harshly stigmatized for centuries. There have been patterns throughout history that consist of women being criticized and dehumanized. A common way women have been demonized is through the criticism of witchcraft. Many women in history have been accused of being witches because of sexist ideas, harmful to women. Going back to the 14th century, witch hunts began killing thousands of women. The reasoning for the accusations and trials often aiming against women was misogynistic. Religion was a major factor in the belief that women were seen as weak, inferior and less intelligent to men. </p>
+<p>It was common for women to be on trial for being a witch, especially when they were accomplished. People could not believe that women could be accomplished and intelligent, in turn they believed the devil had turned them evil. Witchcraft has been practiced around the world in almost every culture, though accusations took place in two major areas. 
+North America and Europe hold a vast amount of trials and are known for making witch accusations from the 13th to the 18th century. I believe that sexism and misogyny has deep roots in the history of witchcraft and still affects society today. 
+</p>    
+  </div>
+  </div>
+</section>
+
+<main class="timeline-wrap">
+  <div class="container">
+    <div class="section-kicker">Witche's Throughout History</div>
+    <h2 class="section-heading">The "Witch" Timeline</h2>
+    <p class="text-secondary mt-3" style="max-width:760px">How witches were first known, and how they have evolved overtime wiith new meanings</p>
+    <div class="timeline">
+
+      <section class="era" id="beginning">
+        <div class="date">c. 1300s</div>
+        <article class="era-card">
+          <div class="place">Central &amp; Western Europe</div>
+          <h3>The Beginning of Witche Hunts</h3>
+          <p>Several women who were known for major accomplishments were tried for witchcraft. Starting in the 1300’s skepticism about women being witches arose. Multiple events and people lead society to believe women were vulnerable and weak, therefore easy for Satan to get a hold of. Many women throughout history have been accused of being witches and tried because of religious, sexist, and misogynistic beliefs. One of the earliest examples and widely known is Joan of Arc, who led French forces to victory at the age of seventeen.</p>
+          <p>Joan of Arc was raised in a small town in France, born in a peasant family and had no education. When she was thirteen she claimed to start hearing voices and messages from god and was introduced to King Charles, although rejected the first time. The second time she talked to the governor she acquired a small guard which is how she defeated the English. She went on to earn King Charle’s trust and led multiple wars, winning most of them. At the age of eighteen she was caught by the Burgundians, and was sold to the English. Joan was known to be a kind person in battle and to be accomplished, yet no one attempted to save her from the English. They imprisoned her and accused her of heresy, although based on several false accusations and no legitimate bystanders. She was imprisoned for a year, with no attempt from her allies and people to help her in the slightest. Joan was treated poorly, while being held in a cage and attacked by guards. On May 30, 1431 she was burned on the steak.</p>
+        </article>
+        </section>
+      
+
+      <section class="era" id="dehuminization">
+        <div class="date">c. 1400s</div>
+        <article class="era-card">
+          <div class="place">The Malleus Maleficarum</div>
+          <h3>The Dehuminization of Women</h3>
+          <p>	 In 1486 a man, Henrich Krame,was appointed to the church to investigate heresy and published the Malleus Maleficarum. This treatise was used as a sort of manual to define witches and common witch behaviors. It was filled with information of how weak, vulnerable, and unintelligent women are. Therefore, making them supposedly very vulnerable to the devil and falling for its tricks. He describes the three main moral failings of women, the first being the lack of grasping reality. The second, lust and the third being attention seeking. These “moral failings” are one example that shows how sexist and misogynistic he and the church was. According to Henrich Krame, one of the reasons why babies passed away is because women gave them up to the devil or even devoured it themselves. The Malleus Maleficarum is a major cause of the starting point of witch hunts because of how horribly women are described in it. Any woman who showed intelligence, knowledge, or her own sense of self was someone worthy of being accused as a witch. Thousands of women were killed due to this treatise and the hatred of women. </p>
+        </article>
+      </section>
+
+      <section class="era" id="fade">
+        <div class="date">c. 1800s</div>
+        <article class="era-card">
+          <div class="place">Folklore &amp; Fairytales</div>
+          <h3>Fading of Witch Trials Birth of Witch Lore</h3>
+          <p>Hansel and Gretel is a widely known fairytale, and dates back to 1812. It was a story written and published by two brothers not long after witchhunting ended. The fairytale is about two young children who were abandoned by their parents and were tricked by a witch in the woods. The witch is a cannibal and lures the children into her house filled with plenty of food and goodies. Gretel and Hansel eventually escape the “hideous” and “evil” witch and reunite with their parents in the end. Stories about “evil” women were not uncommon during this time period.</p>
+          <p>The story of Snowwhite was written by the same brothers and came out in their book with plenty of other stories. These fairytales are evidence of how women were treated and thought of. Although men were accused of heresy as well, it was very rare. Men have also rarely been represented in any stories as being warlocks. Events prior to the Grimms’ Fairytale Collection had heavily influenced the stories told. Witchhunts started to decline in the 17th century and ended in the 18th century. The effects of them were and still are harmful to women around the world because of the hatred it caused towards women.</p>
+        </article>
+      </section>
+
+      <section class="era" id="reclaiming">
+        <div class="date">c. 1900</div>
+        <article class="era-card">
+          <div class="place">Feminist Movement</div>
+          <h3>Reclaiming WITCH</h3>
+          <p>Starting in the late 1890’s and 1900’s women turned around how witches were perceived. Feminists reclaimed the term and used it in a completely different way it was originally intended. Matilda Joslyn Gage was a well known Activist who participated heavily in the Suffrage movement. She wrote a book called “Women, Church, and State” and had a chapter dedicated to witches. Analyzing what it meant to be called a witch, and stated that mostly post-menopausal women were accused of witchcraft. Matilda Gage understood how independent women before her time were criticized by the church because they were against the idea of women having any sort of power. </p><p>The church was threatened by intelligent women, so they came up with harsh ways to oppress them. She realized how intelligent and powerful women who were called witches actually were and stated it clearly in her book. She began the transformation of what a witch was. In 1939, a famous movie that we all know and love came out. The Wonderful Wizard of Oz first, which first debuted as a silent film, showcased a “Good Witch” for one of the first times in history. Not too long after, Cinderella came out as well. Hollywood transformed the perception of witches, and The Wizard of Oz was a major milestone in reclaiming the term witch. What people previously thought of as witches being evil, satanic, and dangerous has now taken a significant turn for the better.</p>
+        </article>
+      </section>
+
+      <section class="era" id="today">
+        <div class="date">1980s–Present</div>
+        <article class="era-card">
+          <div class="place">Modern Interpretation</div>
+          <h3>Holywood vs Reality</h3>
+          <p>Once again the term evolved in the 1970s into “healers”. Historically women accused of heresy were nurses, midwives, or women who worked with medicinal properties. Now these same women were starting to be called both “healers” and “midwives”. This accounts for many cultures, since almost every country has had a history of witches. In South Africa the translation for witch is a traditional healer, in china it translates to female shaman, in Ireland it means “wise women”. Even though what we think of as a witch today is represented as a magical and mysterious being, they exist in cultures all around the world. They are more often different in separate cultures, and have played many roles throughout history. Though they have contributed to their communities in ways people today do not know of, they were contributing in ways that are important to their culture. Today in the U.S., there are many women. Harnessing nature and treating the environment with respect is a common practice among witches today. Many believe in divine femininity, looking up to goddesses and holding the same values to them.</p>
+       <p>Women have moved very far along in historical terms, especially considering the events that took place such as witch hunting. But how does that tie into the sexism and misogyny in today's society?</p>
+        </article>
+      </section>
+    </div>
+  </div>
+</main>
+
+
+
+<section class="sources" id="sources">
+  <div class="container">
+    <div class="section-kicker mb-3">Further reading &amp; sources</div>
+    <h2 class="section-heading mb-4">Continue the research</h2>
+    <ul>
+      <li>Language Connections — <a href="https://www.languageconnections.com/blog/magic-witches-around-the-world/" target="_blank" rel="noopener">Magic and Witches Around the World</a>.</li>
+      <li>Gutenberg — <a href="https://www.gutenberg.org/files/45580/45580-h/45580-h.htm#Page_94" target="_blank" rel="noopener">The Project Gutenberg eBook of Woman</a>.</li>
+      <li>Social Theory & Practice — <a href="https://doi.org/10.5840/soctheorpract2026225258" target="_blank" rel="noopener">Misogynistic dehumanization</a>.</li>
+      <li> Maxwell-Stuart, P. G., <em>The Malleus Maleficarum</em> (Manchester University Press).</li>
+      <li>Condé, M. (1994), <em>Tituba, black witch of Salem</em> (Mercure de France).</li>
+      <li>Frank, J. P. (1997), <em>The trial of Joan of Arc</em> (Litigation, 23(2), 51–69).</li>
+      <li>Fisher, B. D., (2000), <em>Hansel and Gretel : Hèansel Und Gretel</em> (Opera Journeys Publishing).</li>
+    </ul>
+  </div>
+</section>
+<footer>
+  <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+    <span>Witches, Women &amp; Power</span><span>A historical timeline · Built with Bootstrap 5</span>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Close the mobile menu after choosing a timeline section.
+  document.querySelectorAll('#eraNav .nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      const menu = document.getElementById('eraNav');
+      if (menu.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(menu).hide();
+    });
+  });
+</script>
+</body>
+</html>
